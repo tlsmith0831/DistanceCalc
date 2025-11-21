@@ -1,0 +1,42 @@
+package location;
+import java.util.Scanner;
+public class Location {
+	public static void main(String[] args) {
+		
+		Scanner input = new Scanner(System.in);
+		
+		//Enter city names
+		String[] cities = new String[2];
+		System.out.print("Enter the first city: ");
+		cities[0] = input.nextLine();
+		System.out.print("Enter the second city: ");
+		cities[1] = input.nextLine();
+		
+		//Enter latitude and longitude
+		double [][] latLong = new double [2][2];
+		System.out.print("Enter latitude and longitude of first city "
+				+ "separated by a space: ");
+		latLong[0][0] = input.nextDouble();
+		latLong[0][1] = input.nextDouble();
+		System.out.print("Enter latitude and longitude of second city "
+				+ "separated by a space: ");
+		latLong[1][0] = input.nextDouble();
+		latLong[1][1] = input.nextDouble();
+		
+	input.close();
+	
+		double distance = calcDistance(latLong);
+		System.out.println("The distance between " + cities[0] + " and " +
+				cities[1] + " is " + distance);
+	}
+		
+	public static double calcDistance (double [][] list) {
+		
+			// compute the distance
+			double firstCity = (list[0][1] - list[1][1])*55;
+			double secondCity = (list[0][0] - list[1][0])*69;
+			double distance = Math.
+			sqrt(firstCity*firstCity + secondCity*secondCity);
+			return distance;
+	}
+}
